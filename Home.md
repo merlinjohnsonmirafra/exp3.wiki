@@ -32,37 +32,38 @@ current_ instruction. addr =’h100;
 
 The instruction_ s struct can be referenced together or individual members can be accessed. The total memory allocated would be the sum of memory needed for all the data types. Hence in above example, the current _instruction struct would take a total memory of 32 bits (24 bit address and 8 bit opcode) A union is a data type which can be accessed using one and only one of the named member data type. Unlike struct you cannot access all member data types together. The memory allocated for the union would be the maximum of the memory needed for the member data types. Unions are normally useful if you want to model a hardware resource like register that can store values of different types. For example: if a register can store an integer and a real values, you can define a union as follows:
 
-typedef union {
-int data;
-real f_data;
-} state_u;
-state_ u reg_ state;
-reg_state.f_ data = ‘hFFFF_FFFF_FFFF_FFFF;
-$display(“ int_ data =%h“, reg_ state.data);
+typedef union {  
+int data;  
+real f_data;  
+} state_u;  
+state_ u reg_ state;  
+reg_state.f_ data = ‘hFFFF_FFFF_FFFF_FFFF;  
+$display(“ int_ data =%h“, reg_ state.data);  
+
 In this example, the union state_u can either hold a 32 bit integer data or it can hold 64 bit real data. Hence, the memory allocated for the union reg_state will be 64 bits (bigger of the two data types). Since, there is shared memory for all member data types, in above example, if we assign a 64 bit value to reg_state.f_data, we will be also able to reference the 32 bit of same using the other data type.  
 
-### **7.What is the difference between a packed array and an unpacked array?**
+**7.What is the difference between a packed array and an unpacked array?**
 
 A packed array represents a contiguous set of bits while an unpacked array need not be represented as a contiguous set of bits. In terms of a difference in declarations, the following is how a packed and unpacked array is declared.
 
-bit [7:0] data ; // packed array of scalar bit types
-real latency [7:0]; // unpacked array of real types
-Packed arrays can be made of only the single bit data types (bit, logic, reg) or enumerated types.
+bit [7:0] data ; // packed array of scalar bit types  
+real latency [7:0]; // unpacked array of real types  
+Packed arrays can be made of only the single bit data types (bit, logic, reg) or enumerated types.  
 
-logic[31:0] addr; //packed array of logic type
-Unpacked arrays can be made of any data type.
+logic[31:0] addr; //packed array of logic type  
+Unpacked arrays can be made of any data type.  
 
-class record_c;
+class record_c;  
 record_c table[7:0]; //unpacked array of record objects  
 
 **8.Given a dynamic array of size 100, how can the array be re-sized to hold 200 elements while the lower 100 elements are preserved as original?**
 
 A dynamic array needs memory allocation using new[] to hold elements. Here is an example with an integer array that grows from an initial size of 100 elements to 200 elements.    
 
-integer addr[]; // Declare the dynamic array.
-addr = new[100]; // Create a 100-element array.
-………
-// Double the array size, preserving previous values.
+integer addr[]; // Declare the dynamic array.  
+addr = new[100]; // Create a 100-element array.  
+………  
+// Double the array size, preserving previous values.  
 addr = new[200](addr);
 
 **9.what is typedef in System Verilog?**
@@ -79,16 +80,14 @@ We use the typedef keyword to create a new data type in our System Verilog code.
 
 **12.What is dynamic array explain with example?**
 
-Dynamic Array: 
+Dynamic Array:   
+Example:  
 
-
-Example:
-
-int dyn_arr [];
-initial
-  begin
-    dyn_arr = new[10];        //Allocated 10 elements 
-  end
+int dyn_arr [];  
+initial  
+begin  
+dyn_arr = new[10];        //Allocated 10 elements   
+end
  
 Using new[] operator, we can allocate elements how much we want. So it will use memory space efficiently because  it will allocate memory only run time.  
 
