@@ -1,0 +1,43 @@
+#**System Verilog Interview Questions**    
+
+1.What is the difference between a reg, wire and logic in System Verilog?  
+
+* The reg and wire are two data types that existed from Verilog, whereas logic is a new data type that was introduced in System Verilog.   
+* A wire is a data type that  model physical wires to connect two elements. Wires can only be driven by continuous assignment statement and cannot hold onto value if not driven. Wires can hence only be used to model combinational logic.  
+* A reg is a data type that can model a storage element or a state. They need to be driven by an always block and cannot be driven by continuous assignment statement. A reg can be used to model both sequential and combinational logic.  
+* A logic is a new data type in System Verilog that can be used to model both wires and state information (reg). It also is a 4 state variable and hence can hold 0, 1, x and z values. If a wire is declared as a logic (wire logic), then it can be used to model multiple drivers and the last assignment will take the value.    
+
+2. What is the difference between a bit and logic data type?    
+
+* The bit is a 2-state data type that can take only values 0 and 1, while logic is a 4-state data type which can take values 0, 1, x, and z.
+* 2-state variables will help in a small simulation speed up but should not be used if it is used to drive or sample signals from RTL design in which uninitialized and unknown values will be missed.    
+
+3. What is the difference between logic[7:0] and byte variable in System Verilog?  
+
+* The 'byte' is a signed variable which means it can only be used to count values till 127.
+* A logic[7:0] variable can be used for an unsigned 8 bit variable that can count up to 255.  
+
+4.A structure represents a collection of data types that can be referenced as a whole, or the individual data types that make up the structure can be referenced by name.
+
+For example:
+we have a struct defined called instruction_ s that groups a 24 bit address field and an 8 bit opcode field.
+
+typedef struct {
+bit [7:0] opcode;
+bit [23:0] addr;
+} instruction_ s
+instruction_ s current_ instruction;
+current_ instruction. addr =’h100;
+
+The instruction_ s struct can be referenced together or individual members can be accessed. The total memory allocated would be the sum of memory needed for all the data types. Hence in above example, the current _instruction struct would take a total memory of 32 bits (24 bit address and 8 bit opcode) A union is a data type which can be accessed using one and only one of the named member data type. Unlike struct you cannot access all member data types together. The memory allocated for the union would be the maximum of the memory needed for the member data types. Unions are normally useful if you want to model a hardware resource like register that can store values of different types. For example: if a register can store an integer and a real values, you can define a union as follows:
+
+typedef union {
+int data;
+real f_ data;
+} state_ u;
+state_ u reg_ state;
+reg_ state.f_ data = ‘hFFFF_ FFFF_FFFF_FFFF;
+$display(“ int_ data =%h“, reg_ state.data);
+In this example, the union state_u can either hold a 32 bit integer data or it can hold 64 bit real data. Hence, the memory allocated for the union reg_state will be 64 bits (bigger of the two data types). Since, there is shared memory for all member data types, in above
+
+example, if we assign a 64 bit value to reg_state.f_data, we will be also able to reference the 32 bit of same using the other data type.
