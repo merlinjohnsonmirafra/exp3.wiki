@@ -102,37 +102,45 @@ Using new[] operator, we can allocate elements how much we want. So it will use 
 ### **14.What is Queue in system Verilog?**
 
 * Queue is a variable size, ordered collection of Homogenous Data.
-* It is flexible, as it is variable in size and analogous to an 1-dimensional Unpacked array that can shrink & grow automatically and can be of size zero.
+* It is flexible, as it is variable in size and analogous to an 1-dimensional Unpacked array that can shrink & grow automatically and can be of size 
+  zero.
 * The main advantage of queue over dynamic array is that, we don’t need new[] operator to allocate storage space for a queue.
-* The other advantages of queue over dynamic array is that we can manipulate the queue using various queue methods like: push, pop, delete, insert, size.  
+* The other advantages of queue over dynamic array is that we can manipulate the queue using various queue methods like: push, pop, delete, insert, 
+  size.  
 
 ### **15.What is associative array Methods?**    
 
 * function int num()
-  Returns the number of entries in the array, if empty returns 0  
+  * Returns the number of entries in the array, if empty returns 0  
 
 * function void delete( [input index] )
-  Index is optional  
-  If index is specified, deletes the item at the specified index
-  If index is not specified the all elements in the array are removed
+  * Index is optional  
+  * If index is specified, deletes the item at the specified index
+  * If index is not specified the all elements in the array are removed
  
 * function int exists ( input index );  
-  Checks if an element exists at the specified index within the given array.
-  Returns 1 if the element exists, otherwise it returns 0  
+  * Checks if an element exists at the specified index within the given array.
+  *   Returns 1 if the element exists, otherwise it returns 0  
 
 * function int first( ref index )
-  Assigns to the given index variable the value of the first (smallest) index in the associative array
-  It returns 0 if the array is empty, and 1 otherwise
+  * Assigns to the given index variable the value of the first (smallest) index in the associative array
+  * It returns 0 if the array is empty, and 1 otherwise
 
-* function int last( ref index )
-  Assigns to the given index variable the value of the last (largest) index in the associative array  
-  function int last( ref index )
-   * function int next( ref index );
-* finds the entry whose index is greater than the given index. If there is a next entry, the index variable is assigned the index of the next entry, and the function returns 1
-* Otherwise, index is unchanged, and the function returns 0
-* function int prev( ref index );
-* finds the entry whose index is smaller than the given index. If there is a previous entry, the index variable is assigned the index of the previous entry, and the function returns 1
-* Otherwise, the index is unchanged, and the function returns 0 
+* function int last( ref index )  
+
+ *  Assigns to the given index variable the value of the last (largest) index in the associative array    
+  
+* function int next( ref index );  
+
+  * finds the entry whose index is greater than the given index. If there is a next entry, the index variable is assigned the index of the next entry, 
+     and  the function returns 1.
+  * Otherwise, index is unchanged, and the function returns 0  
+
+* function int prev( ref index );   
+ 
+  * finds the entry whose index is smaller than the given index. If there is a previous entry, the index variable is assigned the index of the previous 
+   entry, and the function returns 1
+  * Otherwise, the index is unchanged, and the function returns 0 
 
 
 
