@@ -1,23 +1,23 @@
 # **System Verilog Interview Questions**    
 
-### **1.What is the difference between a reg, wire and logic in System Verilog?**
+**1.What is the difference between a reg, wire and logic in System Verilog?**
 
 * The reg and wire are two data types that existed from Verilog, whereas logic is a new data type that was introduced in System Verilog.   
 * A wire is a data type that  model physical wires to connect two elements. Wires can only be driven by continuous assignment statement and cannot hold onto value if not driven. Wires can hence only be used to model combinational logic.  
 * A reg is a data type that can model a storage element or a state. They need to be driven by an always block and cannot be driven by continuous assignment statement. A reg can be used to model both sequential and combinational logic.  
 * A logic is a new data type in System Verilog that can be used to model both wires and state information (reg). It also is a 4 state variable and hence can hold 0, 1, x and z values. If a wire is declared as a logic (wire logic), then it can be used to model multiple drivers and the last assignment will take the value.    
 
-### **2.What is the difference between a bit and logic data type?**  
+**2.What is the difference between a bit and logic data type?**  
 
 * The bit is a 2-state data type that can take only values 0 and 1, while logic is a 4-state data type which can take values 0, 1, x, and z.
 * 2-state variables will help in a small simulation speed up but should not be used if it is used to drive or sample signals from RTL design in which uninitialized and unknown values will be missed.    
 
-### **3. What is the difference between logic[7:0] and byte variable in System Verilog?**
+**3. What is the difference between logic[7:0] and byte variable in System Verilog?**
 
 * The 'byte' is a signed variable which means it can only be used to count values till 127.
 * A logic[7:0] variable can be used for an unsigned 8 bit variable that can count up to 255.  
 
-### **4.What is the difference between a struct and union in System Verilog?**
+**4.What is the difference between a struct and union in System Verilog?**
 
 A structure represents a collection of data types that can be referenced as a whole, or the individual data types that make up the structure can be referenced by name.
 For example:
@@ -55,7 +55,7 @@ Unpacked arrays can be made of any data type.
 class record_c;
 record_c table[7:0]; //unpacked array of record objects  
 
-### **8.Given a dynamic array of size 100, how can the array be re-sized to hold 200 elements while the lower 100 elements are preserved as original?**
+**8.Given a dynamic array of size 100, how can the array be re-sized to hold 200 elements while the lower 100 elements are preserved as original?**
 
 A dynamic array needs memory allocation using new[] to hold elements. Here is an example with an integer array that grows from an initial size of 100 elements to 200 elements.    
 
@@ -65,19 +65,19 @@ addr = new[100]; // Create a 100-element array.
 // Double the array size, preserving previous values.
 addr = new[200](addr);
 
-### **9.what is typedef in System Verilog?**
+**9.what is typedef in System Verilog?**
 
 We use the typedef keyword to create a new data type in our System Verilog code. In most cases, we simply use a typedef to assign a name to a type declaration which we want to use in multiple places in our code. This is useful as we can create quite complex data types in System Verilog.  
 
-### **10.what is packed structure in System Verilog?**  
+**10.what is packed structure in System Verilog?**  
 
 A packed structure like a packed array can be thought of as a single dimension memory or a vector. In a packed array, this vector is divided into equal size partitions which can sometimes be inefficient as often data would be of different lengths. Packed structure on the other hand divides the vector into unequal size partitions providing more efficient packing of data.  
 
-### **11.what is the significance of typedef in system Verilog?**  
+**11.what is the significance of typedef in system Verilog?**  
 
 We use the typedef keyword to create a new data type in our System Verilog code. In most cases, we simply use a typedef to assign a name to a type declaration which we want to use in multiple places in our code. This is useful as we can create quite complex data types in System Verilog.  
 
-### **12.What is dynamic array explain with example?**
+**12.What is dynamic array explain with example?**
 
 Dynamic Array: 
 
@@ -92,14 +92,14 @@ initial
  
 Using new[] operator, we can allocate elements how much we want. So it will use memory space efficiently because  it will allocate memory only run time.  
 
-### **13.What is associative array ?**
+**13.What is associative array ?**
 
 * It is also allocated during run time.
 * This is the array, user need when data is sparse.
 * It is used when we don’t have to allocate contiguous collection of data, or data in a proper sequence or index.
 * Indexing is not regular, can be accessed using indexing like integer or string type or any scalar.    
 
-### **14.What is Queue in system Verilog?**
+**14.What is Queue in system Verilog?**
 
 * Queue is a variable size, ordered collection of Homogenous Data.
 * It is flexible, as it is variable in size and analogous to an 1-dimensional Unpacked array that can shrink & grow automatically and can be of size 
@@ -108,7 +108,7 @@ Using new[] operator, we can allocate elements how much we want. So it will use 
 * The other advantages of queue over dynamic array is that we can manipulate the queue using various queue methods like: push, pop, delete, insert, 
   size.  
 
-### **15.What is associative array Methods?**    
+**15.What is associative array Methods?**    
 
 * function int num()
   * Returns the number of entries in the array, if empty returns 0  
