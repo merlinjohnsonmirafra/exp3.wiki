@@ -1,13 +1,13 @@
 # **System Verilog Interview Questions**    
 
-### **1. What is the difference between a reg, wire and logic in System Verilog?**
+### **1.What is the difference between a reg, wire and logic in System Verilog?**
 
 * The reg and wire are two data types that existed from Verilog, whereas logic is a new data type that was introduced in System Verilog.   
 * A wire is a data type that  model physical wires to connect two elements. Wires can only be driven by continuous assignment statement and cannot hold onto value if not driven. Wires can hence only be used to model combinational logic.  
 * A reg is a data type that can model a storage element or a state. They need to be driven by an always block and cannot be driven by continuous assignment statement. A reg can be used to model both sequential and combinational logic.  
 * A logic is a new data type in System Verilog that can be used to model both wires and state information (reg). It also is a 4 state variable and hence can hold 0, 1, x and z values. If a wire is declared as a logic (wire logic), then it can be used to model multiple drivers and the last assignment will take the value.    
 
-### **2. What is the difference between a bit and logic data type?**  
+### **2.What is the difference between a bit and logic data type?**  
 
 * The bit is a 2-state data type that can take only values 0 and 1, while logic is a 4-state data type which can take values 0, 1, x, and z.
 * 2-state variables will help in a small simulation speed up but should not be used if it is used to drive or sample signals from RTL design in which uninitialized and unknown values will be missed.    
@@ -17,7 +17,7 @@
 * The 'byte' is a signed variable which means it can only be used to count values till 127.
 * A logic[7:0] variable can be used for an unsigned 8 bit variable that can count up to 255.  
 
-### **4. What is the difference between a struct and union in System Verilog?**
+### **4.What is the difference between a struct and union in System Verilog?**
 
 A structure represents a collection of data types that can be referenced as a whole, or the individual data types that make up the structure can be referenced by name.
 For example:
@@ -41,7 +41,7 @@ reg_state.f_ data = ‘hFFFF_FFFF_FFFF_FFFF;
 $display(“ int_ data =%h“, reg_ state.data);
 In this example, the union state_u can either hold a 32 bit integer data or it can hold 64 bit real data. Hence, the memory allocated for the union reg_state will be 64 bits (bigger of the two data types). Since, there is shared memory for all member data types, in above example, if we assign a 64 bit value to reg_state.f_data, we will be also able to reference the 32 bit of same using the other data type.  
 
-### **7. What is the difference between a packed array and an unpacked array?**
+### **7.What is the difference between a packed array and an unpacked array?**
 
 A packed array represents a contiguous set of bits while an unpacked array need not be represented as a contiguous set of bits. In terms of a difference in declarations, the following is how a packed and unpacked array is declared.
 
@@ -73,4 +73,23 @@ We use the typedef keyword to create a new data type in our System Verilog code.
 
 A packed structure like a packed array can be thought of as a single dimension memory or a vector. In a packed array, this vector is divided into equal size partitions which can sometimes be inefficient as often data would be of different lengths. Packed structure on the other hand divides the vector into unequal size partitions providing more efficient packing of data.  
 
-what is the significance of typedef in 
+### **11.what is the significance of typedef in system Verilog?**  
+
+We use the typedef keyword to create a new data type in our System Verilog code. In most cases, we simply use a typedef to assign a name to a type declaration which we want to use in multiple places in our code. This is useful as we can create quite complex data types in System Verilog.  
+
+### **12.What is dynamic array explain with example?**
+
+Dynamic Array: 
+
+
+Example:
+
+int dyn_arr [];
+initial
+  begin
+    dyn_arr = new[10];        //Allocated 10 elements 
+  end
+ 
+Using new[] operator, we can allocate elements how much we want. So it will use memory space efficiently because  it will allocate memory only run time.  
+
+ 
